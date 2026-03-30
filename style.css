@@ -1,0 +1,146 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg-color: #121212;
+    --bg-card: #1e1e1e;
+    --text-color: #e0e0e0;
+    --primary-color: #007bff; 
+    --accent-color: #00e676;  
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: 'Segoe UI', sans-serif;
+    line-height: 1.6;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Header */
+.main-header {
+    background-color: rgba(30, 30, 30, 0.95);
+    padding: 15px 0;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+}
+
+.header-content { display: flex; justify-content: space-between; align-items: center; }
+.logo span { font-weight: bold; color: var(--primary-color); }
+.main-nav ul { display: flex; gap: 20px; list-style: none; }
+.main-nav a { text-decoration: none; color: var(--text-color); transition: 0.3s; }
+.main-nav a:hover { color: var(--accent-color); }
+
+/* Hero */
+.hero { height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; padding-top: 80px; }
+
+.profile-img-container {
+    width: 180px;
+    height: 180px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    border: 5px solid var(--accent-color);
+    overflow: hidden;
+    box-shadow: 0 0 20px var(--accent-color);
+    transition: transform 0.4s ease; /* Transição para a foto */
+}
+
+/* Efeito na Foto de Perfil */
+.profile-img-container:hover {
+    transform: scale(1.1) rotate(5deg);
+    box-shadow: 0 0 30px var(--accent-color);
+}
+
+.profile-pic { width: 100%; height: 100%; object-fit: cover; }
+.hero h1 { font-size: 3.5rem; color: var(--accent-color); margin-bottom: 10px; }
+.btn-primary { background: var(--primary-color); color: white; padding: 12px 30px; border-radius: 25px; text-decoration: none; display: inline-block; margin-top: 20px; transition: 0.3s; }
+.btn-primary:hover { background: #0056b3; transform: translateY(-3px); }
+
+/* Seções */
+.section-title { text-align: center; font-size: 2.5rem; margin-bottom: 40px; }
+.about-section, .skills-section, .tech-details { padding: 80px 0; }
+.about-content { max-width: 800px; margin: 0 auto; text-align: center; padding: 0 20px; }
+
+/* Cards de Especialidades */
+.skills-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.skill-card {
+    background: var(--bg-card);
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    transition: all 0.4s ease; /* Transição suave */
+    border: 1px solid transparent;
+}
+
+/* Efeito de Destaque nas Especialidades */
+.skill-card:hover {
+    transform: translateY(-15px); /* Sobe um pouco */
+    background: #252525;
+    border-color: var(--accent-color);
+    box-shadow: 0 10px 20px rgba(0, 230, 118, 0.2);
+}
+
+.skill-icon { font-size: 3rem; color: var(--primary-color); margin-bottom: 15px; transition: 0.3s; }
+.skill-card:hover .skill-icon { color: var(--accent-color); transform: scale(1.2); }
+
+/* Imagens das Tecnologias */
+.tech-item { display: flex; flex-direction: column; align-items: center; margin-bottom: 60px; text-align: center; }
+.tech-image img {
+    max-width: 250px;
+    height: auto;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    transition: all 0.5s ease; /* Transição para as imagens tech */
+}
+
+/* Efeito nas Imagens de Tech */
+.tech-image img:hover {
+    transform: scale(1.1);
+    filter: brightness(1.2);
+}
+
+.tech-text h3 { color: var(--accent-color); margin-bottom: 10px; }
+
+/* Footer e Redes Sociais */
+.main-footer { background: var(--bg-card); padding: 40px 0 20px; }
+.footer-content { display: flex; justify-content: space-around; flex-wrap: wrap; gap: 20px; }
+.social-icons { display: flex; gap: 20px; font-size: 2.5rem; }
+
+.social-icons a {
+    color: var(--text-color);
+    transition: all 0.3s ease;
+}
+
+/* Efeito nos Ícones Sociais */
+.social-icons a:hover {
+    transform: scale(1.3) translateY(-5px);
+}
+
+.social-icons a[title="WhatsApp"]:hover { color: #25d366; }
+.social-icons a[title="Instagram"]:hover { color: #e4405f; }
+.social-icons a[title="LinkedIn"]:hover { color: #0077b5; }
+
+.footer-bottom { text-align: center; margin-top: 30px; border-top: 1px solid #333; padding-top: 20px; }
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .header-content { flex-direction: column; gap: 10px; }
+    .hero { padding-top: 160px; height: auto; padding-bottom: 50px; }
+    .hero h1 { font-size: 2.2rem; }
+    .footer-info p { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; }
+}
